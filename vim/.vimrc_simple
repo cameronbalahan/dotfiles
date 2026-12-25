@@ -49,7 +49,8 @@ set splitright
 set mouse=a
 set mousehide
 
-set clipboard=unnamedplus
+"set clipboard=unnamedplus
+set clipboard=unnamed
 set encoding=utf-8
 set hidden
 set history=512

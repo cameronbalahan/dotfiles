@@ -1,10 +1,15 @@
 # Homebrew: The Missing Package Manager for macOS (or Linux)
 # https://brew.sh
 
-# Use `brew --prefix` for the homebrew prefix:
-#   /usr/local for Intel Macs, /usr/local/bin is in $PATH out-of-the-box
-#   /opt/homebrew for Apple Silicon / ARM Macs, need to add /opt/homebrew/bin to $PATH
+# Use `brew --prefix` for the Homebrew prefix:
+#   /opt/homebrew for Apple Silicon Macs
+#   /usr/local for Intel Macs
 #
-# The following line is idempotent.
-[ -z "$HOMEBREW_PREFIX" ] && [ -x /opt/homebrew/bin/brew ] && eval "$(/opt/homebrew/bin/brew shellenv)"
-[ -z "$HOMEBREW_PREFIX" ] && [ -x /usr/local/homebrew/bin/brew ] && eval "$(/usr/local/homebrew/bin/brew shellenv)"
+# Guarded by $HOMEBREW_PREFIX so this stays idempotent.
+if [ -z "$HOMEBREW_PREFIX" ]; then
+	if [ -x /opt/homebrew/bin/brew ]; then
+		eval "$(/opt/homebrew/bin/brew shellenv)"
+	elif [ -x /usr/local/bin/brew ]; then
+		eval "$(/usr/local/bin/brew shellenv)"
+	fi
+fi

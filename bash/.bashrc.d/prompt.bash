@@ -26,7 +26,7 @@ prompt_command() {
 	# add exit code from previous command if unsuccessful
 	[ $EXIT != 0 ] && PS1+="\\[$BOLD\\]\\[$RED\\]$EXIT "
 
-	# add user non-root as blue, root as red
+	# add user non-root as green, root as red
 	if [ "$(id -u)" -eq 0 ]; then
 		PS1+='\[$BOLD\]\[$RED\]\u'
 	else

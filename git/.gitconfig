@@ -13,7 +13,7 @@
 	gpgsign = true
 [core]
 	editor = vim
-	excludesfile = .gitignore_global
+	excludesfile = ~/.gitignore_global
 [credential]
 	helper = cache
 [diff]
@@ -40,4 +40,16 @@
 [status]
 	showUntrackedFiles = all
 [include]
-	path = .gitconfig_corp
+	path = ~/.gitconfig_corp
+# Keep personal email on personal repositories even when a work overlay is present.
+[includeIf "gitdir:~/.dotfiles/"]
+	path = ~/.gitconfig_personal
+[includeIf "hasconfig:remote.*.url:https://github.com/cameronbalahan/**"]
+	path = ~/.gitconfig_personal
+[includeIf "hasconfig:remote.*.url:git@github.com:cameronbalahan/**"]
+	path = ~/.gitconfig_personal
+[includeIf "hasconfig:remote.*.url:ssh://git@github.com/cameronbalahan/**"]
+	path = ~/.gitconfig_personal
+# Untracked per-machine overrides (for example, commit.gpgsign = false without a GPG key).
+[include]
+	path = ~/.gitconfig.local

@@ -60,7 +60,7 @@ autoload -Uz bashcompinit && bashcompinit
 # Disable undesired grml-zsh-config features.
 # https://grml.org/zsh/grmlzshrc.html
 MAILCHECK=0
-set noshare_history
+setopt no_share_history
 
 # Source base shell functions.
 [ -r ~/.profilerc ] && . ~/.profilerc
@@ -68,6 +68,10 @@ set noshare_history
 # Load user scripts and functions if existing. Order is important.
 # Corp config is handled as part of .zshrc.d.
 src_files "$HOME/.profile.d" "$HOME/.zshrc.d"
+
+# Re-apply completion colors after ~/.profile.d updates LS_COLORS
+# (grml sets list-colors earlier in ~/.zshrc before sourcing ~/.zshrc.local).
+[ -n "${LS_COLORS:-}" ] && zstyle ':completion:*:default' list-colors "${(s.:.)LS_COLORS}"
 
 # iTerm 2 shell integration: https://iterm2.com/documentation-shell-integration.html
 #src_files "$HOME/.iterm2_shell_integration.zsh"

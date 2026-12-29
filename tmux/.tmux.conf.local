@@ -251,12 +251,11 @@ tmux_conf_copy_to_os_clipboard=true
 set -g set-titles-string '#h - #S - #I #W'
 #set -g status-interval 1
 
-# set C-Space as tmux prefix
+# set C-Space as tmux prefix (Oh my tmux also keeps C-a as prefix2)
 unbind C-b
 set -g prefix C-Space
-bind Space send-prefix
 
-# set C-Space-Space to take you directly to copy-mode
+# set C-Space Space or C-Space C-Space to enter copy-mode directly
 bind Space copy-mode
 bind C-Space copy-mode
 
@@ -267,5 +266,5 @@ set -g mouse on
 #set -g default-shell $SHELL
 #set -g default-command "reattach-to-user-namespace -l ${SHELL}"
 
-# Load corp configs if any.
-if "[ -f ~/.tmux.conf_corp ]" 'source ~/.tmux.conf_corp'
+# Load optional corp override synchronously before Oh my tmux runs _apply_configuration.
+source -q ~/.tmux.conf_corp

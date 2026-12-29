@@ -9,17 +9,16 @@ if hash less >/dev/null 2>&1; then
 	export MANPAGER="less -R -s -M +Gg"
 
 	if [ "$(less -V | head -n 1 | cut -f2 -d' ' | xargs printf '%.0f')" -ge 580 ]; then
-		export MANPAGER="${MANPAGER} --use-color -Dd+r -Du+b"
+		export MANPAGER="${MANPAGER} --use-color -Dd+r -Du+c"
 	else
 		man() {
 			LESS_TERMCAP_md=$'\e[01;31m' \
 				LESS_TERMCAP_me=$'\e[0m' \
 				LESS_TERMCAP_se=$'\e[0m' \
-				LESS_TERMCAP_so=$'\e[01;44;33m' \
+				LESS_TERMCAP_so=$'\e[01;46;30m' \
 				LESS_TERMCAP_ue=$'\e[0m' \
-				LESS_TERMCAP_us=$'\e[01;34m' \
+				LESS_TERMCAP_us=$'\e[01;36m' \
 				command man "$@"
 			}
 	fi
 fi
-
